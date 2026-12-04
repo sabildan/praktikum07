@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form Penilaian Mahasiswa</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f2f2f2;
+            margin: 0;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 400px;
+            margin: auto;
+            background-color: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            text-align: center;
+        }
+
+        label {
+            display: block;
+            margin-top: 15px;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            box-sizing: border-box;
+        }
+
+        button {
+            width: 100%;
+            padding: 10px;
+            margin-top: 20px;
+            background-color: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #1d4ed8;
+        }
+
+        #hasil {
+            margin-top: 20px;
+            padding: 12px;
+            background-color: #e5e7eb;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <h2>Form Penilaian Mahasiswa</h2>
+
+        <label for="nama">Nama Mahasiswa</label>
+        <input type="text" id="nama" placeholder="Masukkan nama">
+
+        <label for="nilai">Nilai Mahasiswa</label>
+        <input type="number" id="nilai" placeholder="Masukkan nilai">
+
+        <button id="proses">Proses Nilai</button>
+
+        <div id="hasil">
+            Hasil penilaian akan ditampilkan di sini.
+        </div>
+    </div>
+
+    <script>
+        // Function untuk menentukan status kelulusan
+        function cekKelulusan(nilai) {
+            if (nilai >= 60) {
+                return "Lulus";
+            } else {
+                return "Tidak Lulus";
+            }
+        }
+
+        // Mengambil elemen HTML
+        const namaInput = document.getElementById("nama");
+        const nilaiInput = document.getElementById("nilai");
+        const tombol = document.getElementById("proses");
+        const hasil = document.getElementById("hasil");
+
+        // Event ketika tombol diklik
+        tombol.addEventListener("click", function() {
+
+            // Mengambil data dari input
+            const nama = namaInput.value.trim();
+            const nilai = nilaiInput.value;
+
+            // Validasi nama
+            if (nama === "") {
+                hasil.textContent = "Pesan: Nama wajib diisi";
+                return;
+            }
+
+            // Validasi nilai kosong
+            if (nilai === "") {
+                hasil.textContent = "Pesan: Nilai wajib diisi";
+                return;
+            }
+
+            const angka = Number(nilai);
+
+            // Validasi rentang nilai
+            if (angka < 0 || angka > 100) {
+                hasil.textContent = "Pesan: Nilai harus 0–100";
+                return;
+            }
+
+            // Menentukan status kelulusan
+            const status = cekKelulusan(angka);
+
+            // Menampilkan hasil
+            hasil.textContent = nama + " — " + angka + " — " + status;
+        });
+    </script>
+
+</body>
+</html>
